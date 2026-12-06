@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="AEC HR" />
   <title>سامانه مدیریت پرسنلی | روان ارتباط عصر (AEC)</title>
 
-  <!-- Inline App Icon (SVG Data URI) -->
+  <!-- Inline App Icon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f172a'/%3E%3Ccircle cx='64' cy='64' r='44' fill='none' stroke='%230ea5e9' stroke-width='6'/%3E%3Ctext x='64' y='74' font-family='sans-serif' font-size='34' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EAEC%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f172a'/%3E%3Ccircle cx='64' cy='64' r='44' fill='none' stroke='%230ea5e9' stroke-width='6'/%3E%3Ctext x='64' y='74' font-family='sans-serif' font-size='34' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EAEC%3C/text%3E%3C/svg%3E" />
 
@@ -188,6 +188,17 @@
     .kpi.blue .kpi-val { color: var(--primary); }
     .kpi.gray .kpi-val { color: #475569; }
     .kpi.amber .kpi-val { color: var(--warning); }
+    .kpi.purple .kpi-val { color: var(--purple); }
+
+    /* Native Tracker Banner */
+    .native-banner {
+      background: linear-gradient(135deg, #065f46, #047857); color: #fff;
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .native-banner.warn { background: linear-gradient(135deg, #9a3412, #c2410c); }
+    .native-banner h3 { font-size: 0.94rem; font-weight: 800; }
+    .native-banner p { font-size: 0.78rem; opacity: 0.92; margin-top: 2px; }
 
     /* Clock & GPS Banner */
     .clock-banner {
@@ -217,7 +228,7 @@
     .gps-text { font-size: 0.84rem; }
     .gps-coords { font-size: 0.78rem; color: var(--muted); direction: ltr; display: inline-block; }
 
-    /* Mode Switcher for Attendance */
+    /* Mode Switcher */
     .mode-switch {
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;
       background: var(--bg); padding: 5px; border-radius: 12px;
@@ -235,14 +246,16 @@
     th { background: var(--surface-2); font-weight: 800; color: var(--navy-2); white-space: nowrap; }
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: #f8fafc; }
+    tr.clickable-row { cursor: pointer; }
+    tr.clickable-row:hover td { background: #e0f2fe; }
 
-    /* Map */
-    #admin-map { height: 470px; width: 100%; border-radius: 13px; border: 1px solid var(--border); z-index: 1; }
-    @media (max-width: 768px) { #admin-map { height: 370px; } }
+    /* Maps */
+    #admin-map, #track-map { height: 470px; width: 100%; border-radius: 13px; border: 1px solid var(--border); z-index: 1; }
+    @media (max-width: 768px) { #admin-map, #track-map { height: 370px; } }
     .map-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.8rem; margin-top: 10px; color: var(--muted); }
     .legend-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-left: 5px; vertical-align: middle; }
 
-    /* Item Cards (Requests & Notices) */
+    /* Item Cards */
     .item-card {
       border: 1px solid var(--border); border-radius: 12px; padding: 14px;
       margin-bottom: 10px; background: var(--surface-2);
@@ -260,14 +273,13 @@
     .priority-عادی { border-right: 5px solid var(--primary); }
 
     .filters-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
-    .filters-bar > * { flex: 1 1 160px; }
+    .filters-bar > * { flex: 1 1 150px; }
     .filters-bar .btn { flex: 0 0 auto; }
 
     .spinner {
       width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,0.35);
       border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; display: inline-block;
     }
-    .spinner-dark { border-color: rgba(15,23,42,0.18); border-top-color: var(--primary); }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .empty-state { text-align: center; padding: 28px 14px; color: var(--muted); font-size: 0.9rem; }
@@ -293,7 +305,7 @@
     <div class="login-card">
       <div class="brand-badge">AEC</div>
       <h1 class="login-title">سامانه مدیریت پرسنلی</h1>
-      <p class="login-sub">شرکت روان ارتباط عصر | ثبت تردد میدانی، درخواست‌ها و اطلاعیه‌ها</p>
+      <p class="login-sub">شرکت روان ارتباط عصر | ثبت تردد میدانی، ردیابی ۲۴ ساعته، درخواست‌ها و اطلاعیه‌ها</p>
 
       <form id="login-form">
         <div class="form-group">
@@ -344,6 +356,18 @@
 
         <!-- TAB: Employee Attendance -->
         <div id="emp-att" class="emp-tab">
+          <!-- Native Android 24/7 Tracking Status Banner (shown only inside Android APK) -->
+          <div id="native-tracker-banner" class="native-banner hidden">
+            <div>
+              <h3 id="native-banner-title">🛰️ سرویس ردیابی ۲۴ ساعته اندروید فعال است</h3>
+              <p id="native-banner-sub">در حال بررسی وضعیت مجوزها و همگام‌سازی...</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-ghost" onclick="triggerNativeSync()">📡 ارسال فوری الان</button>
+              <button id="native-perm-btn" class="btn-ghost" onclick="triggerNativePerms()">⚙️ تنظیم مجوزها</button>
+            </div>
+          </div>
+
           <div class="clock-banner">
             <div>
               <div class="clock-time" id="live-clock">--:--:--</div>
@@ -468,15 +492,99 @@
       <!-- ================= ADMIN WORKSPACE ================= -->
       <div id="admin-workspace" class="hidden">
         <div class="nav-tabs">
-          <button class="tab-btn active" data-tab="adm-map-tab" onclick="openAdminTab('adm-map-tab')">🗺️ نقشه زنده پرسنل</button>
+          <button class="tab-btn active" data-tab="adm-track-tab" onclick="openAdminTab('adm-track-tab')">🛰️ ردیابی و تاریخچه مسیر ۲۴ ساعته</button>
+          <button class="tab-btn" data-tab="adm-map-tab" onclick="openAdminTab('adm-map-tab')">🗺️ نقشه ورود و خروج</button>
           <button class="tab-btn" data-tab="adm-att-tab" onclick="openAdminTab('adm-att-tab')">📋 گزارش تردد و اکسل</button>
           <button class="tab-btn" data-tab="adm-req-tab" onclick="openAdminTab('adm-req-tab')">📥 کارتابل درخواست‌ها <span id="adm-pending-badge" class="badge-count hidden">0</span></button>
           <button class="tab-btn" data-tab="adm-not-tab" onclick="openAdminTab('adm-not-tab')">📢 مدیریت اطلاعیه‌ها</button>
           <button class="tab-btn" data-tab="adm-staff-tab" onclick="openAdminTab('adm-staff-tab')">👥 لیست پرسنل</button>
         </div>
 
-        <!-- ADMIN TAB 1: LIVE MAP -->
-        <div id="adm-map-tab" class="adm-tab">
+        <!-- ADMIN TAB 0: 24/7 LIVE TRACKING & ROUTE HISTORY (SUPABASE) -->
+        <div id="adm-track-tab" class="adm-tab">
+          <div class="grid-4" style="margin-bottom:12px;">
+            <div class="kpi green"><span class="kpi-label">آنلاین (۲۰ دقیقه اخیر)</span><span class="kpi-val" id="tk-online">0</span></div>
+            <div class="kpi blue"><span class="kpi-label">کل رصدشده‌های ۲۴ ساعت اخیر</span><span class="kpi-val" id="tk-active24">0</span></div>
+            <div class="kpi purple"><span class="kpi-label">نقاط مسیر انتخاب‌شده</span><span class="kpi-val" id="tk-points">0</span></div>
+            <div class="kpi amber"><span class="kpi-label">مسافت طی‌شده مسیر</span><span class="kpi-val" id="tk-distance">۰ km</span></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>رصد آنلاین و تاریخچه مسیر تردد پرسنل (۲۴ ساعته)</span>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="loadTrackView()">🔄 بروزرسانی ردیاب</button>
+                <button id="tk-export-btn" class="btn btn-success btn-sm hidden" onclick="exportTrackCSV()">⬇️ خروجی اکسل مسیر</button>
+              </div>
+            </div>
+
+            <div class="mode-switch">
+              <button id="tk-mode-live" class="mode-opt active" onclick="setTrackMode('live')">📡 آخرین موقعیت زنده همه پرسنل</button>
+              <button id="tk-mode-history" class="mode-opt" onclick="setTrackMode('history')">🛣️ تاریخچه کامل مسیر یک نفر</button>
+            </div>
+
+            <!-- Live Mode Filters -->
+            <div id="tk-live-filters" class="filters-bar">
+              <select id="tk-live-group" onchange="renderTrackLive()">
+                <option value="all">همه واحدها</option>
+                <option value="FLM">FLM</option>
+                <option value="PM">PM</option>
+                <option value="CM">CM</option>
+                <option value="عملیاتی/سایت">عملیاتی/سایت</option>
+                <option value="اداری/ستادی">اداری/ستادی</option>
+              </select>
+              <input id="tk-live-search" type="text" placeholder="جستجو نام یا کد پرسنلی روی نقشه..." oninput="renderTrackLive()" />
+              <button class="btn btn-outline btn-sm" onclick="fitTrackMap()">🎯 تنظیم دید نقشه</button>
+            </div>
+
+            <!-- History Mode Filters -->
+            <div id="tk-history-filters" class="filters-bar hidden">
+              <select id="tk-emp-select"></select>
+              <input id="tk-date-input" type="date" />
+              <select id="tk-hour-from"></select>
+              <select id="tk-hour-to"></select>
+              <button class="btn btn-primary btn-sm" onclick="fetchEmployeeHistory()">🔍 نمایش مسیر</button>
+              <button class="btn btn-outline btn-sm" onclick="fitTrackMap()">🎯 تنظیم دید</button>
+            </div>
+
+            <div id="track-map"></div>
+            <div class="map-legend">
+              <span><span class="legend-dot" style="background:#16a34a;"></span>آنلاین (کمتر از ۲۰ دقیقه پیش) / شروع مسیر</span>
+              <span><span class="legend-dot" style="background:#d97706;"></span>تأخیر کوتاه (۲۰ دقیقه تا ۲ ساعت)</span>
+              <span><span class="legend-dot" style="background:#dc2626;"></span>آخرین موقعیت ثبت‌شده در مسیر</span>
+              <span><span class="legend-dot" style="background:#64748b;"></span>بیش از ۲ ساعت پیش</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span id="tk-table-title">جدول آخرین موقعیت رصدشده پرسنل</span>
+              <span style="font-size:0.78rem; color:var(--muted);" id="tk-table-hint">برای زوم روی نقشه، روی هر ردیف کلیک کنید</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr id="tk-table-head">
+                    <th>وضعیت</th>
+                    <th>کد</th>
+                    <th>نام پرسنل</th>
+                    <th>زمان ثبت</th>
+                    <th>باتری</th>
+                    <th>سرعت</th>
+                    <th>دقت GPS</th>
+                    <th>عملیات</th>
+                  </tr>
+                </thead>
+                <tbody id="tk-tbody">
+                  <tr><td colspan="8" class="empty-state">در حال دریافت اطلاعات از ردیاب ۲۴ ساعته...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB 1: CHECK-IN/OUT LIVE MAP -->
+        <div id="adm-map-tab" class="adm-tab hidden">
           <div class="grid-4" style="margin-bottom:12px;">
             <div class="kpi green"><span class="kpi-label">حاضر در آفیس (امروز)</span><span class="kpi-val" id="kpi-office">0</span></div>
             <div class="kpi blue"><span class="kpi-label">مستقر در سایت (امروز)</span><span class="kpi-val" id="kpi-site">0</span></div>
@@ -486,7 +594,7 @@
 
           <div class="card">
             <div class="card-title">
-              <span>موقعیت جغرافیایی پرسنل روی نقشه</span>
+              <span>موقعیت ورود و خروج‌های رسمی ثبت‌شده</span>
               <span style="font-size:0.78rem; color:var(--muted);" id="map-count-label">۰ موقعیت روی نقشه</span>
             </div>
 
@@ -514,7 +622,6 @@
               <span><span class="legend-dot" style="background:#16a34a;"></span>حاضر در آفیس</span>
               <span><span class="legend-dot" style="background:#0284c7;"></span>مستقر در سایت</span>
               <span><span class="legend-dot" style="background:#64748b;"></span>خارج شده</span>
-              <span>💡 برای دیدن مسیر کامل ترددهای یک نفر، نام او را از منوی بالا انتخاب کنید.</span>
             </div>
           </div>
         </div>
@@ -664,6 +771,8 @@
   <script>
     // ================= CONFIG =================
     const API_URL = "https://script.google.com/macros/s/AKfycbxWnK3hJC_TMRjfg_T9MvmOR8Ri528aic7JIp_aMoZmpyjUyD0WRe3E6W_LExaEXX7qNA/exec";
+    const SUPABASE_URL = "https://gkabbngpbnuiuvwufcnv.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_RwVarnVQs2pamXLhpEj1ww_TAPt8amb";
     const SESSION_KEY = "aec_hr_session_v1";
 
     // ================= STATE =================
@@ -677,9 +786,18 @@
       attendance: [],
       requests: [],
       notices: [],
+      // Official attendance map
       map: null,
       mapLayer: null,
-      lastBounds: null
+      lastBounds: null,
+      // 24/7 Supabase tracker map
+      trackMode: "live",
+      trackMap: null,
+      trackLayer: null,
+      trackBounds: null,
+      trackLiveRows: [],
+      trackHistoryRows: [],
+      trackMarkersById: {}
     };
 
     // ================= UTILS =================
@@ -710,7 +828,6 @@
       return "اداری/ستادی";
     }
 
-    // Safely normalize date/time values coming from Google Sheets (which may auto-convert to ISO Date strings)
     function normalizeDateKey(val) {
       if (!val) return "";
       const s = String(val).trim();
@@ -720,8 +837,7 @@
       }
       const d = new Date(s);
       if (!isNaN(d.getTime())) {
-        const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
-        return parts; // YYYY-MM-DD
+        return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
       }
       return s;
     }
@@ -749,19 +865,48 @@
       }
     }
 
+    function formatIsoTehran(iso) {
+      if (!iso) return "-";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      try {
+        const dt = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+          timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit"
+        }).format(d);
+        const tm = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Tehran", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+        }).format(d);
+        return `${dt} | ${tm}`;
+      } catch {
+        return d.toLocaleString("fa-IR");
+      }
+    }
+
+    function formatIsoTimeOnly(iso) {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return "-";
+      return new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Tehran", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+      }).format(d);
+    }
+
+    function timeAgoFa(iso) {
+      const diffMs = Date.now() - new Date(iso).getTime();
+      const mins = Math.max(0, Math.floor(diffMs / 60000));
+      if (mins < 2) return "لحظاتی پیش";
+      if (mins < 60) return `${mins} دقیقه پیش`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `${hrs} ساعت پیش`;
+      return `${Math.floor(hrs / 24)} روز پیش`;
+    }
+
     function formatDateTimeCell(val) {
       if (!val) return "-";
       const s = String(val).trim();
       const m = s.match(/^(\d{4}[\/\-]\d{2}[\/\-]\d{2})\s+(\d{2}:\d{2}(:\d{2})?)$/);
       if (m) return `${toJalaliDate(normalizeDateKey(m[1]))} - ${m[2]}`;
       const d = new Date(s);
-      if (!isNaN(d.getTime())) {
-        try {
-          return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
-            timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false
-          }).format(d);
-        } catch { return s; }
-      }
+      if (!isNaN(d.getTime())) return formatIsoTehran(d.toISOString());
       return s;
     }
 
@@ -774,6 +919,15 @@
       const m = String(str).match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
       if (!m) return null;
       return { lat: parseFloat(m[1]), lng: parseFloat(m[2]) };
+    }
+
+    function haversineMeters(lat1, lng1, lat2, lng2) {
+      const R = 6371000;
+      const toRad = x => (x * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
     function statusPillHtml(type, site) {
@@ -791,7 +945,56 @@
       return `<span class="status-pill pill-pending">⏳ در حال بررسی</span>`;
     }
 
-    // ================= API LAYER (CORS-SAFE FOR GOOGLE APPS SCRIPT) =================
+    // ================= NATIVE ANDROID BRIDGE =================
+    function hasAndroidBridge() {
+      return typeof window.AndroidTracker !== "undefined" && window.AndroidTracker !== null;
+    }
+
+    function refreshNativeBanner() {
+      const banner = document.getElementById("native-tracker-banner");
+      if (!hasAndroidBridge()) {
+        banner.classList.add("hidden");
+        return;
+      }
+      banner.classList.remove("hidden");
+      try {
+        const st = JSON.parse(window.AndroidTracker.getTrackingStatus());
+        const titleEl = document.getElementById("native-banner-title");
+        const subEl = document.getElementById("native-banner-sub");
+        const allOk = st.running && st.hasFine && st.hasBackground && st.batteryIgnored;
+
+        banner.classList.toggle("warn", !allOk);
+        if (allOk) {
+          titleEl.textContent = "🛰️ سرویس ردیابی ۲۴ ساعته اندروید فعال است";
+        } else if (!st.hasFine || !st.hasBackground) {
+          titleEl.textContent = "⚠️ مجوز لوکیشن «همیشه» (Background) هنوز فعال نشده است";
+        } else if (!st.batteryIgnored) {
+          titleEl.textContent = "⚠️ برای قطع نشدن ردیابی، بهینه‌سازی باتری را غیرفعال کنید";
+        } else {
+          titleEl.textContent = "⏳ سرویس ردیابی در حال راه‌اندازی...";
+        }
+
+        const lastStr = st.lastSentAt ? formatIsoTimeOnly(st.lastSentAt) : "در انتظار اولین ارسال";
+        subEl.textContent = `آخرین ارسال: ${lastStr} | صف آفلاین: ${st.queuedCount || 0} نقطه`;
+      } catch (e) {}
+    }
+
+    function triggerNativePerms() {
+      if (hasAndroidBridge()) {
+        window.AndroidTracker.requestAllPermissions();
+        setTimeout(refreshNativeBanner, 1500);
+      }
+    }
+
+    function triggerNativeSync() {
+      if (hasAndroidBridge()) {
+        window.AndroidTracker.sendLocationNow();
+        showToast("درخواست ثبت و ارسال فوری موقعیت ارسال شد", "success");
+        setTimeout(refreshNativeBanner, 3000);
+      }
+    }
+
+    // ================= API LAYERS =================
     async function apiGet(action) {
       const res = await fetch(`${API_URL}?action=${encodeURIComponent(action)}&_t=${Date.now()}`, {
         method: "GET",
@@ -810,6 +1013,47 @@
       });
       if (!res.ok) throw new Error("خطا در ارسال اطلاعات به سرور");
       return await res.json();
+    }
+
+    // Supabase REST API (IMPORTANT: new sb_publishable_ keys MUST use apikey header ONLY, NOT Authorization Bearer)
+    async function supabaseSelect(queryString) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/location_logs?${queryString}`, {
+        method: "GET",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Accept": "application/json"
+        }
+      });
+      if (!res.ok) {
+        const txt = await res.text();
+        throw new Error(`Supabase error ${res.status}: ${txt}`);
+      }
+      return await res.json();
+    }
+
+    // Also push official check-in/out GPS point to Supabase so check-ins appear on 24/7 map too
+    async function pushPointToSupabase(lat, lng, acc) {
+      if (!state.user) return;
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/location_logs`, {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Content-Type": "application/json",
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify({
+            emp_code: state.user.code,
+            emp_name: state.user.name,
+            lat,
+            lng,
+            accuracy: acc || 0,
+            speed: 0,
+            battery: null,
+            recorded_at: new Date().toISOString()
+          })
+        });
+      } catch (e) {}
     }
 
     // ================= CLOCK =================
@@ -913,7 +1157,7 @@
           localStorage.setItem(SESSION_KEY, JSON.stringify(res.user));
           enterApp();
         }
-      } catch (err) {
+      } catch {
         showToast("خطا در برقراری ارتباط با سرور گوگل", "error");
       } finally {
         btn.disabled = false;
@@ -922,6 +1166,9 @@
     });
 
     function logout() {
+      if (hasAndroidBridge()) {
+        try { window.AndroidTracker.stopTracking(); } catch (e) {}
+      }
       localStorage.removeItem(SESSION_KEY);
       state.user = null;
       document.getElementById("app-view").classList.add("hidden");
@@ -937,9 +1184,21 @@
       document.getElementById("user-title").textContent = `${state.user.title} | کد ${state.user.code}`;
       document.getElementById("user-avatar").textContent = (state.user.name || "A").charAt(0);
 
+      // Start 24/7 native Android tracking automatically upon login
+      if (hasAndroidBridge()) {
+        try {
+          window.AndroidTracker.startTracking(state.user.code, state.user.name);
+        } catch (e) {}
+        refreshNativeBanner();
+        setInterval(refreshNativeBanner, 15000);
+      }
+
       const isAdmin = state.user.role === "admin";
       document.getElementById("mode-admin-btn").classList.toggle("hidden", !isAdmin);
       document.getElementById("mode-emp-btn").classList.toggle("hidden", !isAdmin);
+
+      initHourSelectors();
+      document.getElementById("tk-date-input").value = getTodayTehranKey();
 
       switchWorkspace(isAdmin ? "admin" : "emp");
       requestGPS(false);
@@ -953,7 +1212,13 @@
       document.getElementById("mode-admin-btn").classList.toggle("active-mode", mode === "admin");
       document.getElementById("mode-emp-btn").classList.toggle("active-mode", mode === "emp");
       if (mode === "admin") {
-        setTimeout(() => { initMap(); renderAdminMap(); }, 100);
+        setTimeout(() => {
+          initTrackMap();
+          if (state.trackMap) state.trackMap.invalidateSize();
+          loadTrackView();
+        }, 120);
+      } else {
+        refreshNativeBanner();
       }
     }
 
@@ -969,6 +1234,9 @@
       document.querySelectorAll("#admin-workspace .tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabId));
       if (tabId === "adm-map-tab") {
         setTimeout(() => { initMap(); if (state.map) state.map.invalidateSize(); renderAdminMap(); }, 100);
+      }
+      if (tabId === "adm-track-tab") {
+        setTimeout(() => { initTrackMap(); if (state.trackMap) state.trackMap.invalidateSize(); loadTrackView(); }, 100);
       }
     }
 
@@ -1036,8 +1304,11 @@
           .reverse();
 
         renderAll();
+        if (state.user?.role === "admin" && state.workspace === "admin") {
+          loadTrackView();
+        }
         if (notify) showToast("اطلاعات با موفقیت به‌روزرسانی شد", "success");
-      } catch (err) {
+      } catch {
         showToast("خطا در دریافت اطلاعات از گوگل‌شیت", "error");
       }
     }
@@ -1048,6 +1319,7 @@
       renderEmployeeNotices();
       if (state.user?.role === "admin") {
         populateRouteDropdown();
+        populateTrackEmpDropdown();
         renderAdminKPIs();
         renderAdminMap();
         renderAdminAttendance();
@@ -1055,6 +1327,356 @@
         renderAdminNotices();
         renderAdminStaff();
       }
+    }
+
+    // ================= 24/7 SUPABASE TRACKER (ADMIN) =================
+    function initHourSelectors() {
+      const f = document.getElementById("tk-hour-from");
+      const t = document.getElementById("tk-hour-to");
+      if (f.options.length > 0) return;
+      for (let h = 0; h < 24; h++) {
+        const hh = String(h).padStart(2, "0");
+        f.innerHTML += `<option value="${hh}:00:00">از ساعت ${hh}:00</option>`;
+        t.innerHTML += `<option value="${hh}:59:59">تا ساعت ${hh}:59</option>`;
+      }
+      f.value = "00:00:00";
+      t.value = "23:59:59";
+    }
+
+    function populateTrackEmpDropdown() {
+      const sel = document.getElementById("tk-emp-select");
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">انتخاب کارمند برای مشاهده مسیر...</option>` +
+        state.staff.map(s => `<option value="${escapeHtml(s.code)}">${escapeHtml(s.name)} (${escapeHtml(s.code)} - ${escapeHtml(s.group)})</option>`).join("");
+      if (prev) sel.value = prev;
+    }
+
+    function initTrackMap() {
+      if (state.trackMap) return;
+      state.trackMap = L.map("track-map", { zoomControl: true }).setView([28.5, 56.6], 7);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap"
+      }).addTo(state.trackMap);
+      state.trackLayer = L.layerGroup().addTo(state.trackMap);
+    }
+
+    function setTrackMode(mode) {
+      state.trackMode = mode;
+      document.getElementById("tk-mode-live").classList.toggle("active", mode === "live");
+      document.getElementById("tk-mode-history").classList.toggle("active", mode === "history");
+      document.getElementById("tk-live-filters").classList.toggle("hidden", mode !== "live");
+      document.getElementById("tk-history-filters").classList.toggle("hidden", mode !== "history");
+      document.getElementById("tk-export-btn").classList.toggle("hidden", mode !== "history");
+      loadTrackView();
+    }
+
+    function openEmployeeTodayHistory(empCode) {
+      document.getElementById("tk-emp-select").value = empCode;
+      document.getElementById("tk-date-input").value = getTodayTehranKey();
+      document.getElementById("tk-hour-from").value = "00:00:00";
+      document.getElementById("tk-hour-to").value = "23:59:59";
+      setTrackMode("history");
+    }
+
+    async function loadTrackView() {
+      initTrackMap();
+      if (state.trackMode === "live") {
+        await fetchLiveLocations();
+      } else {
+        if (document.getElementById("tk-emp-select").value) {
+          await fetchEmployeeHistory();
+        } else {
+          state.trackLayer.clearLayers();
+          document.getElementById("tk-table-title").textContent = "تاریخچه مسیر تردد";
+          document.getElementById("tk-tbody").innerHTML = `<tr><td colspan="8" class="empty-state">لطفاً یک کارمند و تاریخ را از بالا انتخاب کرده و دکمه «نمایش مسیر» را بزنید.</td></tr>`;
+        }
+      }
+    }
+
+    async function fetchLiveLocations() {
+      try {
+        const sinceIso = new Date(Date.now() - 48 * 3600 * 1000).toISOString();
+        const rows = await supabaseSelect(`select=*&recorded_at=gte.${encodeURIComponent(sinceIso)}&order=recorded_at.desc&limit=1000`);
+
+        const latestByEmp = {};
+        rows.forEach(r => {
+          const code = String(r.emp_code || "").trim();
+          if (!code || latestByEmp[code]) return;
+          const st = state.staffMap[code];
+          latestByEmp[code] = {
+            ...r,
+            emp_code: code,
+            emp_name: r.emp_name || st?.name || code,
+            group: st?.group || "اداری/ستادی",
+            title: st?.title || ""
+          };
+        });
+
+        state.trackLiveRows = Object.values(latestByEmp);
+
+        const nowMs = Date.now();
+        const onlineCount = state.trackLiveRows.filter(r => (nowMs - new Date(r.recorded_at).getTime()) <= 20 * 60000).length;
+        const active24Count = state.trackLiveRows.filter(r => (nowMs - new Date(r.recorded_at).getTime()) <= 24 * 3600000).length;
+
+        document.getElementById("tk-online").textContent = onlineCount;
+        document.getElementById("tk-active24").textContent = active24Count;
+        renderTrackLive();
+      } catch (err) {
+        document.getElementById("tk-tbody").innerHTML = `<tr><td colspan="8" class="empty-state">خطا در اتصال به دیتابیس ردیابی (Supabase). مطمئن شوید جدول location_logs ساخته شده است.</td></tr>`;
+      }
+    }
+
+    function renderTrackLive() {
+      if (!state.trackMap || !state.trackLayer) return;
+      state.trackLayer.clearLayers();
+      state.trackMarkersById = {};
+
+      const grp = document.getElementById("tk-live-group").value;
+      const q = document.getElementById("tk-live-search").value.trim().toLowerCase();
+      const nowMs = Date.now();
+
+      const filtered = state.trackLiveRows.filter(r => {
+        if (grp !== "all" && r.group !== grp) return false;
+        if (q && !`${r.emp_code} ${r.emp_name} ${r.title}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const bounds = [];
+      filtered.forEach(r => {
+        const ageMins = (nowMs - new Date(r.recorded_at).getTime()) / 60000;
+        const color = ageMins <= 20 ? "#16a34a" : ageMins <= 120 ? "#d97706" : "#64748b";
+        const ll = [r.lat, r.lng];
+        bounds.push(ll);
+
+        const popup = `
+          <div dir="rtl" style="font-family:Vazirmatn,Tahoma,sans-serif; min-width:205px; line-height:1.7;">
+            <div style="font-weight:800;font-size:13px;">${escapeHtml(r.emp_name)} (${escapeHtml(r.emp_code)})</div>
+            <div style="font-size:11px;color:#64748b;">${escapeHtml(r.title)} | ${escapeHtml(r.group)}</div>
+            <hr style="margin:5px 0;border:none;border-top:1px solid #e2e8f0;">
+            <div style="font-size:12px;"><strong>آخرین ثبت:</strong> ${escapeHtml(timeAgoFa(r.recorded_at))}</div>
+            <div style="font-size:11px;color:#334155;">${escapeHtml(formatIsoTehran(r.recorded_at))}</div>
+            <div style="font-size:11px;color:#334155;">🔋 باتری: ${r.battery != null ? r.battery + "%" : "-"} | دقت: ±${Math.round(r.accuracy || 0)}m</div>
+            <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+              <button onclick="openEmployeeTodayHistory('${escapeHtml(r.emp_code)}')" style="background:#0284c7;color:#fff;border:none;border-radius:7px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;">🛣️ مسیر امروز</button>
+              <a href="https://maps.google.com/?q=${r.lat},${r.lng}" target="_blank" rel="noopener" style="color:#0284c7;font-weight:700;font-size:11px;padding:4px 0;">Google Maps ↗</a>
+            </div>
+          </div>
+        `;
+
+        const m = L.marker(ll, { icon: makeMarkerIcon(color, (r.emp_name || "P").charAt(0)) })
+          .bindPopup(popup)
+          .addTo(state.trackLayer);
+        state.trackMarkersById[r.emp_code] = m;
+      });
+
+      state.trackBounds = bounds.length ? L.latLngBounds(bounds) : null;
+      if (state.trackBounds) state.trackMap.fitBounds(state.trackBounds, { padding: [45, 45], maxZoom: 14 });
+
+      document.getElementById("tk-table-title").textContent = `آخرین موقعیت رصدشده پرسنل (${filtered.length} نفر)`;
+      document.getElementById("tk-table-head").innerHTML = `
+        <th>وضعیت</th><th>کد</th><th>نام پرسنل</th><th>آخرین زمان ثبت</th><th>باتری</th><th>سرعت</th><th>دقت GPS</th><th>عملیات</th>
+      `;
+
+      const tbody = document.getElementById("tk-tbody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="empty-state">هنوز موقعیتی از اپلیکیشن اندروید ثبت نشده است. به محض ورود پرسنل در اپلیکیشن اندروید، موقعیت آن‌ها اینجا ظاهر می‌شود.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const ageMins = (nowMs - new Date(r.recorded_at).getTime()) / 60000;
+        const badge = ageMins <= 20
+          ? `<span class="status-pill pill-office">🟢 آنلاین</span>`
+          : ageMins <= 120
+            ? `<span class="status-pill pill-pending">🟡 ${escapeHtml(timeAgoFa(r.recorded_at))}</span>`
+            : `<span class="status-pill pill-out">⚫ ${escapeHtml(timeAgoFa(r.recorded_at))}</span>`;
+        const kmh = r.speed != null ? Math.round(r.speed * 3.6) : 0;
+        return `
+          <tr class="clickable-row" onclick="focusTrackMarker('${escapeHtml(r.emp_code)}', ${r.lat}, ${r.lng})">
+            <td>${badge}</td>
+            <td class="ltr">${escapeHtml(r.emp_code)}</td>
+            <td><strong>${escapeHtml(r.emp_name)}</strong><div class="item-meta">${escapeHtml(r.group)}</div></td>
+            <td>${escapeHtml(formatIsoTehran(r.recorded_at))}</td>
+            <td class="ltr">${r.battery != null ? "🔋 " + r.battery + "%" : "-"}</td>
+            <td class="ltr">${kmh} km/h</td>
+            <td class="ltr">±${Math.round(r.accuracy || 0)}m</td>
+            <td onclick="event.stopPropagation()">
+              <button class="btn btn-primary btn-sm" onclick="openEmployeeTodayHistory('${escapeHtml(r.emp_code)}')">🛣️ مسیر</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function fetchEmployeeHistory() {
+      const empCode = document.getElementById("tk-emp-select").value;
+      const dateStr = document.getElementById("tk-date-input").value || getTodayTehranKey();
+      const fromTime = document.getElementById("tk-hour-from").value || "00:00:00";
+      const toTime = document.getElementById("tk-hour-to").value || "23:59:59";
+
+      if (!empCode) {
+        showToast("لطفاً یک کارمند را انتخاب کنید", "warning");
+        return;
+      }
+
+      // Iran is permanently UTC+03:30 (no DST since 2022)
+      const startIso = new Date(`${dateStr}T${fromTime}+03:30`).toISOString();
+      const endIso = new Date(`${dateStr}T${toTime}+03:30`).toISOString();
+
+      document.getElementById("tk-tbody").innerHTML = `<tr><td colspan="8" class="empty-state">در حال بارگذاری مسیر تردد...</td></tr>`;
+
+      try {
+        const rows = await supabaseSelect(
+          `select=*&emp_code=eq.${encodeURIComponent(empCode)}&recorded_at=gte.${encodeURIComponent(startIso)}&recorded_at=lte.${encodeURIComponent(endIso)}&order=recorded_at.asc&limit=2000`
+        );
+        state.trackHistoryRows = rows;
+        renderTrackHistory(empCode, dateStr);
+      } catch {
+        showToast("خطا در دریافت تاریخچه مسیر", "error");
+      }
+    }
+
+    function renderTrackHistory(empCode, dateStr) {
+      if (!state.trackMap || !state.trackLayer) return;
+      state.trackLayer.clearLayers();
+      state.trackMarkersById = {};
+
+      const rows = state.trackHistoryRows;
+      const empName = state.staffMap[empCode]?.name || empCode;
+
+      // Compute total distance (ignoring GPS jitter < 25m)
+      let totalMeters = 0;
+      for (let i = 1; i < rows.length; i++) {
+        const d = haversineMeters(rows[i - 1].lat, rows[i - 1].lng, rows[i].lat, rows[i].lng);
+        if (d >= 25 && d < 200000) totalMeters += d;
+      }
+
+      document.getElementById("tk-points").textContent = rows.length;
+      document.getElementById("tk-distance").textContent = `${(totalMeters / 1000).toFixed(1)} km`;
+
+      document.getElementById("tk-table-title").textContent = `مسیر تردد ${empName} در تاریخ ${toJalaliDate(dateStr)} (${rows.length} نقطه)`;
+      document.getElementById("tk-table-head").innerHTML = `
+        <th>ردیف</th><th>ساعت</th><th>مختصات</th><th>فاصله از نقطه قبل</th><th>سرعت</th><th>باتری</th><th>دقت</th><th>گوگل مپ</th>
+      `;
+
+      const tbody = document.getElementById("tk-tbody");
+      if (rows.length === 0) {
+        state.trackBounds = null;
+        tbody.innerHTML = `<tr><td colspan="8" class="empty-state">در این تاریخ و بازه ساعتی، هیچ نقطه ترددی برای ${escapeHtml(empName)} ثبت نشده است.</td></tr>`;
+        return;
+      }
+
+      const latlngs = rows.map(r => [r.lat, r.lng]);
+      L.polyline(latlngs, { color: "#0284c7", weight: 4.5, opacity: 0.9 }).addTo(state.trackLayer);
+
+      // Show markers smartly (always first, last, and every Nth point so map stays crisp)
+      const step = Math.max(1, Math.floor(rows.length / 35));
+      rows.forEach((r, idx) => {
+        const isFirst = idx === 0;
+        const isLast = idx === rows.length - 1;
+        const timeStr = formatIsoTimeOnly(r.recorded_at);
+        const kmh = r.speed != null ? Math.round(r.speed * 3.6) : 0;
+
+        const popup = `
+          <div dir="rtl" style="font-family:Vazirmatn,Tahoma,sans-serif; min-width:190px; line-height:1.7;">
+            <div style="font-size:11px;color:#0284c7;font-weight:800;">نقطه ${idx + 1} از ${rows.length} ${isFirst ? "(شروع)" : isLast ? "(آخرین نقطه)" : ""}</div>
+            <div style="font-weight:800;font-size:13px;">${escapeHtml(empName)}</div>
+            <div style="font-size:12px;"><strong>ساعت:</strong> <span dir="ltr">${timeStr}</span></div>
+            <div style="font-size:11px;color:#334155;">سرعت: ${kmh} km/h | باتری: ${r.battery != null ? r.battery + "%" : "-"} | دقت: ±${Math.round(r.accuracy || 0)}m</div>
+            <div style="margin-top:6px;">
+              <a href="https://maps.google.com/?q=${r.lat},${r.lng}" target="_blank" rel="noopener" style="color:#0284c7;font-weight:700;font-size:12px;">باز کردن در Google Maps ↗</a>
+            </div>
+          </div>
+        `;
+
+        if (isFirst || isLast || idx % step === 0) {
+          const color = isFirst ? "#16a34a" : isLast ? "#dc2626" : "#0284c7";
+          const label = isFirst ? "ش" : isLast ? "پ" : String(idx + 1);
+          const m = L.marker([r.lat, r.lng], { icon: makeMarkerIcon(color, label) })
+            .bindPopup(popup)
+            .addTo(state.trackLayer);
+          state.trackMarkersById[String(idx)] = m;
+        }
+      });
+
+      state.trackBounds = L.latLngBounds(latlngs);
+      state.trackMap.fitBounds(state.trackBounds, { padding: [45, 45], maxZoom: 15 });
+
+      tbody.innerHTML = rows.map((r, idx) => {
+        const distPrev = idx === 0 ? 0 : Math.round(haversineMeters(rows[idx - 1].lat, rows[idx - 1].lng, r.lat, r.lng));
+        const kmh = r.speed != null ? Math.round(r.speed * 3.6) : 0;
+        const timeStr = formatIsoTimeOnly(r.recorded_at);
+        return `
+          <tr class="clickable-row" onclick="focusHistoryPoint(${idx}, ${r.lat}, ${r.lng}, '${escapeHtml(timeStr)}', '${escapeHtml(empName)}')">
+            <td><strong>${idx + 1}</strong></td>
+            <td class="ltr"><strong>${timeStr}</strong></td>
+            <td class="ltr" style="font-size:0.78rem;">${r.lat.toFixed(5)}, ${r.lng.toFixed(5)}</td>
+            <td class="ltr">${distPrev >= 1000 ? (distPrev / 1000).toFixed(2) + " km" : distPrev + " m"}</td>
+            <td class="ltr">${kmh} km/h</td>
+            <td class="ltr">${r.battery != null ? r.battery + "%" : "-"}</td>
+            <td class="ltr">±${Math.round(r.accuracy || 0)}m</td>
+            <td onclick="event.stopPropagation()"><a class="btn btn-outline btn-sm" href="https://maps.google.com/?q=${r.lat},${r.lng}" target="_blank" rel="noopener">📍 نقشه</a></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function focusTrackMarker(key, lat, lng) {
+      if (!state.trackMap) return;
+      state.trackMap.setView([lat, lng], 15, { animate: true });
+      const m = state.trackMarkersById[key];
+      if (m) m.openPopup();
+      document.getElementById("track-map").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function focusHistoryPoint(idx, lat, lng, timeStr, empName) {
+      if (!state.trackMap) return;
+      state.trackMap.setView([lat, lng], 16, { animate: true });
+      const existing = state.trackMarkersById[String(idx)];
+      if (existing) {
+        existing.openPopup();
+      } else {
+        L.popup()
+          .setLatLng([lat, lng])
+          .setContent(`<div dir="rtl" style="font-family:Vazirmatn,Tahoma,sans-serif;"><strong>${escapeHtml(empName)}</strong><br>نقطه ${idx + 1} — ساعت <span dir="ltr">${timeStr}</span></div>`)
+          .openOn(state.trackMap);
+      }
+      document.getElementById("track-map").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function fitTrackMap() {
+      if (state.trackMap && state.trackBounds) {
+        state.trackMap.fitBounds(state.trackBounds, { padding: [45, 45], maxZoom: 15 });
+      } else if (state.trackMap) {
+        state.trackMap.setView([28.5, 56.6], 7);
+      }
+    }
+
+    function exportTrackCSV() {
+      const rows = state.trackHistoryRows;
+      if (!rows.length) {
+        showToast("مسیر خالی است", "warning");
+        return;
+      }
+      const empCode = document.getElementById("tk-emp-select").value;
+      const dateStr = document.getElementById("tk-date-input").value;
+      const headers = ["ردیف", "کد پرسنلی", "نام", "زمان (تهران)", "عرض جغرافیایی", "طول جغرافیایی", "سرعت (km/h)", "باتری (%)", "دقت (m)", "لینک نقشه"];
+      const lines = [headers.join(",")];
+      rows.forEach((r, i) => {
+        const kmh = r.speed != null ? Math.round(r.speed * 3.6) : 0;
+        const link = `https://maps.google.com/?q=${r.lat},${r.lng}`;
+        lines.push([i + 1, r.emp_code, r.emp_name || "", formatIsoTehran(r.recorded_at), r.lat, r.lng, kmh, r.battery ?? "", Math.round(r.accuracy || 0), link]
+          .map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `AEC-Route-${empCode}-${dateStr}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("فایل مسیر (CSV) دانلود شد", "success");
     }
 
     // ================= EMPLOYEE ATTENDANCE =================
@@ -1101,6 +1723,7 @@
         });
 
         if (res.ok) {
+          pushPointToSupabase(state.gps.lat, state.gps.lng, state.gps.acc);
           showToast(`✅ ${type} با موفقیت در ساعت ${res.time} ثبت شد`, "success");
           document.getElementById("att-note").value = "";
           await syncAllData(false);
@@ -1251,7 +1874,7 @@
       }
     }
 
-    // ================= ADMIN: KPIs & LIVE MAP =================
+    // ================= ADMIN: OFFICIAL ATTENDANCE MAP =================
     function getLatestByEmployee(records) {
       const latest = {};
       records.forEach(r => { latest[r.code] = r; });
@@ -1288,7 +1911,7 @@
 
     function initMap() {
       if (state.map) return;
-      state.map = L.map("admin-map", { zoomControl: true }).setView([28.5, 56.6], 7); // Centered on Hormozgan & Kerman
+      state.map = L.map("admin-map", { zoomControl: true }).setView([28.5, 56.6], 7);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
         attribution: "&copy; OpenStreetMap"
@@ -1320,9 +1943,7 @@
       if (groupFilter !== "all") filtered = filtered.filter(a => a.group === groupFilter);
 
       const bounds = [];
-
       if (routeCode) {
-        // Show full route of selected employee
         const pts = filtered.filter(a => a.code === routeCode);
         const latlngs = [];
         pts.forEach((a, i) => {
@@ -1344,8 +1965,7 @@
           const color = a.type === "ورود به آفیس" ? "#16a34a" : a.type === "ورود به سایت" ? "#0284c7" : "#64748b";
           const ll = [a.coords.lat, a.coords.lng];
           bounds.push(ll);
-          const initial = (a.name || "P").charAt(0);
-          L.marker(ll, { icon: makeMarkerIcon(color, initial) })
+          L.marker(ll, { icon: makeMarkerIcon(color, (a.name || "P").charAt(0)) })
             .bindPopup(buildPopupHtml(a))
             .addTo(state.mapLayer);
         });
@@ -1353,9 +1973,7 @@
       }
 
       state.lastBounds = bounds.length > 0 ? L.latLngBounds(bounds) : null;
-      if (state.lastBounds) {
-        state.map.fitBounds(state.lastBounds, { padding: [45, 45], maxZoom: 14 });
-      }
+      if (state.lastBounds) state.map.fitBounds(state.lastBounds, { padding: [45, 45], maxZoom: 14 });
     }
 
     function fitMapMarkers() {
@@ -1389,16 +2007,13 @@
       const q = document.getElementById("att-search").value.trim().toLowerCase();
       const grp = document.getElementById("att-group-filter").value;
       const typ = document.getElementById("att-type-filter").value;
-      const dt = document.getElementById("att-date-filter").value; // YYYY-MM-DD
+      const dt = document.getElementById("att-date-filter").value;
 
       return state.attendance.slice().reverse().filter(a => {
         if (grp !== "all" && a.group !== grp) return false;
         if (typ !== "all" && a.type !== typ) return false;
         if (dt && a.dateKey !== dt) return false;
-        if (q) {
-          const hay = `${a.code} ${a.name} ${a.site} ${a.note} ${a.title}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+        if (q && !`${a.code} ${a.name} ${a.site} ${a.note} ${a.title}`.toLowerCase().includes(q)) return false;
         return true;
       });
     }
@@ -1439,7 +2054,6 @@
           .map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",");
         csvLines.push(line);
       });
-      // Add UTF-8 BOM for clean Persian rendering in Microsoft Excel 2016+
       const blob = new Blob(["\uFEFF" + csvLines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
