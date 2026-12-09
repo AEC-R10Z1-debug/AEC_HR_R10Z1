@@ -52,7 +52,7 @@
 
     #toast-container {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      z-index: 9999; display: flex; flex-direction: column; gap: 8px; width: min(92vw, 400px); pointer-events: none;
+      z-index: 9999; display: flex; flex-direction: column; gap: 8px; width: min(92vw, 420px); pointer-events: none;
     }
     .toast {
       background: var(--navy); color: #fff; padding: 12px 16px; border-radius: 12px;
@@ -91,12 +91,28 @@
     input:focus, select:focus, textarea:focus {
       outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(2,132,199,0.14);
     }
-    textarea { min-height: 88px; resize: vertical; }
+    textarea { min-height: 84px; resize: vertical; }
+
+    /* File Upload Box */
+    .file-drop {
+      border: 1.5px dashed #94a3b8; border-radius: 12px; padding: 12px 14px;
+      background: #f8fafc; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .file-drop input[type="file"] {
+      width: auto; padding: 6px; border: none; background: transparent; font-size: 0.82rem; max-width: 100%;
+    }
+    .file-chip-link {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; margin-top: 6px;
+      border-radius: 10px; background: var(--primary-soft); color: var(--primary-dark);
+      font-weight: 700; font-size: 0.82rem; text-decoration: none; border: 1px solid #bae6fd;
+    }
+    .file-chip-link:hover { background: #bae6fd; }
 
     .req-chips {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px;
     }
-    @media (max-width: 520px) { .req-chips { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .req-chips { grid-template-columns: repeat(2, 1fr); } }
     .req-chip {
       padding: 11px 10px; border-radius: 12px; border: 1.5px solid var(--border);
       background: var(--surface-2); color: var(--navy-2); font-size: 0.84rem; font-weight: 700;
@@ -186,9 +202,10 @@
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     @media (max-width: 768px) {
-      .grid-2 { grid-template-columns: 1fr; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -215,6 +232,17 @@
     .pill-approved { background: var(--success-soft); color: #166534; }
     .pill-rejected { background: var(--danger-soft); color: #991b1b; }
     .pill-revision { background: var(--purple-soft); color: #5b21b6; }
+
+    /* Office Check-in Box */
+    .office-clock-box {
+      text-align: center; padding: 18px; border-radius: 14px;
+      background: linear-gradient(135deg, #f8fafc, #e0f2fe); border: 1px solid #bae6fd; margin-bottom: 14px;
+    }
+    .office-clock-time { font-size: 2rem; font-weight: 800; color: var(--navy); letter-spacing: 1px; direction: ltr; }
+    .office-geo-status {
+      margin-top: 8px; padding: 8px 12px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+      background: #fff; border: 1px solid var(--border); display: inline-block;
+    }
 
     .mode-switch {
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;
@@ -251,6 +279,10 @@
       margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #fff;
       border-right: 4px solid var(--primary); font-size: 0.84rem;
     }
+    .admin-upload-row {
+      margin-top: 8px; padding: 9px 11px; border-radius: 10px; background: #fff;
+      border: 1px dashed #94a3b8; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
 
     .priority-فوری { border-right: 5px solid var(--danger); }
     .priority-مهم { border-right: 5px solid var(--warning); }
@@ -284,6 +316,7 @@
 <body>
   <div id="toast-container"></div>
 
+  <!-- ================= LOGIN VIEW ================= -->
   <section id="login-view" class="login-wrapper">
     <div class="login-card">
       <div class="brand-badge">AEC</div>
@@ -315,6 +348,7 @@
     </div>
   </section>
 
+  <!-- ================= APP SHELL ================= -->
   <section id="app-view" class="hidden">
     <header class="topbar">
       <div class="topbar-inner">
@@ -335,20 +369,23 @@
     </header>
 
     <main class="container">
+      <!-- ================= EMPLOYEE WORKSPACE ================= -->
       <div id="emp-workspace" class="hidden">
         <div class="welcome-strip">
           <div>
             <h3>پورتال خدمات پرسنلی روان ارتباط عصر</h3>
-            <p>ثبت آنلاین درخواست‌های اداری، مالی و مشاهده اطلاعیه‌های شرکت</p>
+            <p>ثبت آنلاین درخواست‌های اداری، مالی، دانلود مدارک و مشاهده اطلاعیه‌های شرکت</p>
           </div>
           <div class="date-pill" id="live-date-emp">...</div>
         </div>
 
         <div class="nav-tabs">
           <button class="tab-btn active" data-tab="emp-req" onclick="openEmpTab('emp-req')">📝 ثبت و پیگیری درخواست‌ها</button>
+          <button id="emp-office-tab-btn" class="tab-btn hidden" data-tab="emp-office" onclick="openEmpTab('emp-office')">🏢 ورود و خروج آفیس</button>
           <button class="tab-btn" data-tab="emp-not" onclick="openEmpTab('emp-not')">📢 اطلاعیه‌ها <span id="emp-unread-badge" class="badge-count hidden">0</span></button>
         </div>
 
+        <!-- TAB: Employee Requests -->
         <div id="emp-req" class="emp-tab">
           <div class="card">
             <div class="card-title"><span>ثبت درخواست جدید</span></div>
@@ -375,16 +412,73 @@
                 <label for="req-desc">توضیحات تکمیلی (اختیاری)</label>
                 <textarea id="req-desc" placeholder="توضیحات مورد نیاز برای بررسی سریع‌تر واحد اداری را بنویسید..."></textarea>
               </div>
+              <div class="form-group">
+                <label id="req-file-label" for="req-file">📎 پیوست فایل یا مدرک (اختیاری - PDF یا عکس تا ۱۰ مگابایت)</label>
+                <div class="file-drop">
+                  <input id="req-file" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.xls,.xlsx" />
+                  <span id="req-file-hint" style="font-size:0.76rem; color:var(--muted);">مدرک، نامه بانک، گواهی پزشک یا فاکتور</span>
+                </div>
+              </div>
               <button id="req-submit-btn" type="submit" class="btn btn-primary btn-block">ارسال درخواست</button>
             </form>
           </div>
 
           <div class="card">
-            <div class="card-title"><span>پیگیری وضعیت درخواست‌های من</span></div>
+            <div class="card-title"><span>پیگیری وضعیت درخواست‌ها و دانلود مدارک (فیش حقوقی / معرفی‌نامه)</span></div>
             <div id="emp-req-list"><div class="empty-state">در حال بارگذاری...</div></div>
           </div>
         </div>
 
+        <!-- TAB: Office Staff Check-In / Check-Out (Geofenced to Office Location) -->
+        <div id="emp-office" class="emp-tab hidden">
+          <div class="card">
+            <div class="card-title">
+              <span>ثبت ورود و خروج کارکنان آفیس</span>
+              <span class="status-pill pill-site" id="office-name-badge">📍 در حال دریافت موقعیت آفیس...</span>
+            </div>
+
+            <div class="office-clock-box">
+              <div class="office-clock-time" id="office-live-clock">--:--:--</div>
+              <div style="font-size:0.84rem; color:var(--muted); margin-top:4px;" id="office-live-date">...</div>
+              <div class="office-geo-status" id="office-geo-status">
+                ثبت ورود و خروج فقط در محدوده لوکیشن آفیس امکان‌پذیر است
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <button id="btn-office-in" class="btn btn-success btn-block" style="padding:14px; font-size:1rem;" onclick="submitOfficePunch('ورود')">
+                🟢 ثبت ورود به آفیس
+              </button>
+              <button id="btn-office-out" class="btn btn-danger btn-block" style="padding:14px; font-size:1rem;" onclick="submitOfficePunch('خروج')">
+                🔴 ثبت خروج از آفیس
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>سابقه ورود و خروج من در آفیس (۱۴ روز اخیر)</span>
+              <button class="btn btn-outline btn-sm" onclick="loadMyOfficeAttendance()">🔄 بروزرسانی</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>نوع ثبت</th>
+                    <th>تاریخ و ساعت</th>
+                    <th>فاصله از آفیس</th>
+                    <th>دقت GPS</th>
+                  </tr>
+                </thead>
+                <tbody id="emp-office-tbody">
+                  <tr><td colspan="4" class="empty-state">در حال بارگذاری...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: Employee Notices -->
         <div id="emp-not" class="emp-tab hidden">
           <div class="card">
             <div class="card-title"><span>تابلو اعلانات شرکت روان ارتباط عصر</span></div>
@@ -393,14 +487,17 @@
         </div>
       </div>
 
+      <!-- ================= ADMIN WORKSPACE ================= -->
       <div id="admin-workspace" class="hidden">
         <div class="nav-tabs">
           <button class="tab-btn active" data-tab="adm-track-tab" onclick="openAdminTab('adm-track-tab')">🛰️ تاریخچه تردد و موقعیت زنده</button>
+          <button class="tab-btn" data-tab="adm-office-tab" onclick="openAdminTab('adm-office-tab')">🏢 ورود و خروج آفیس</button>
           <button class="tab-btn" data-tab="adm-req-tab" onclick="openAdminTab('adm-req-tab')">📥 کارتابل درخواست‌ها <span id="adm-pending-badge" class="badge-count hidden">0</span></button>
           <button class="tab-btn" data-tab="adm-not-tab" onclick="openAdminTab('adm-not-tab')">📢 مدیریت اطلاعیه‌ها</button>
           <button class="tab-btn" data-tab="adm-staff-tab" onclick="openAdminTab('adm-staff-tab')">👥 لیست پرسنل</button>
         </div>
 
+        <!-- ADMIN TAB 0: 24/7 LIVE TRACKING & ROUTE HISTORY -->
         <div id="adm-track-tab" class="adm-tab">
           <div class="grid-4" style="margin-bottom:12px;">
             <div class="kpi green"><span class="kpi-label">آنلاین (۵ دقیقه اخیر)</span><span class="kpi-val" id="tk-online">0</span></div>
@@ -482,9 +579,79 @@
           </div>
         </div>
 
+        <!-- ADMIN TAB 1: OFFICE ATTENDANCE & GEOFENCE SETTINGS -->
+        <div id="adm-office-tab" class="adm-tab hidden">
+          <div class="card">
+            <div class="card-title">
+              <span>📍 تنظیمات موقعیت جغرافیایی آفیس (محدوده مجاز ورود و خروج)</span>
+              <button type="button" class="btn btn-outline btn-sm" onclick="fillCurrentGpsAsOffice()">🎯 دریافت موقعیت فعلی من به عنوان آفیس</button>
+            </div>
+            <form id="office-config-form">
+              <div class="grid-3">
+                <div class="form-group">
+                  <label for="cfg-office-name">نام آفیس / دفتر</label>
+                  <input id="cfg-office-name" type="text" placeholder="دفتر مرکزی AEC" required />
+                </div>
+                <div class="form-group">
+                  <label for="cfg-office-lat">عرض جغرافیایی (Latitude)</label>
+                  <input id="cfg-office-lat" type="number" step="any" placeholder="مثلاً 27.18650" required class="ltr" />
+                </div>
+                <div class="form-group">
+                  <label for="cfg-office-lng">طول جغرافیایی (Longitude)</label>
+                  <input id="cfg-office-lng" type="number" step="any" placeholder="مثلاً 56.28080" required class="ltr" />
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="cfg-office-radius">شعاع مجاز ثبت ورود و خروج (متر)</label>
+                  <input id="cfg-office-radius" type="number" min="30" max="2000" value="150" required class="ltr" />
+                </div>
+                <div class="form-group">
+                  <label for="cfg-extra-codes">کدهای پرسنلی اضافه مجاز به ورود/خروج آفیس (اختیاری - با ویرگول جدا کنید)</label>
+                  <input id="cfg-extra-codes" type="text" placeholder="همه واحد اداری/ستادی خودکار مجازند؛ در صورت نیاز کد اضافه بنویسید" />
+                </div>
+              </div>
+              <button id="cfg-save-btn" type="submit" class="btn btn-primary">💾 ذخیره موقعیت آفیس</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>گزارش ورود و خروج کارکنان آفیس</span>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="loadAdminOfficeAttendance()">🔄 بروزرسانی</button>
+                <button class="btn btn-success btn-sm" onclick="exportOfficeCSV()">⬇️ خروجی اکسل</button>
+              </div>
+            </div>
+            <div class="filters-bar">
+              <input id="adm-off-date" type="date" onchange="loadAdminOfficeAttendance()" />
+              <input id="adm-off-search" type="text" placeholder="جستجو نام یا کد پرسنلی..." oninput="renderAdminOfficeAttendance()" />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>نوع</th>
+                    <th>کد</th>
+                    <th>نام پرسنل</th>
+                    <th>زمان ثبت</th>
+                    <th>فاصله از آفیس</th>
+                    <th>دقت GPS</th>
+                    <th>موقعیت روی نقشه</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-office-tbody">
+                  <tr><td colspan="7" class="empty-state">در حال بارگذاری...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB 2: REQUESTS -->
         <div id="adm-req-tab" class="adm-tab hidden">
           <div class="card">
-            <div class="card-title"><span>کارتابل بررسی درخواست‌های پرسنل</span></div>
+            <div class="card-title"><span>کارتابل بررسی درخواست‌ها و ارسال فایل (فیش حقوقی / معرفی‌نامه)</span></div>
             <div class="filters-bar">
               <input id="req-search" type="text" placeholder="جستجو نام، کد یا نوع درخواست..." oninput="renderAdminRequests()" />
               <select id="req-status-filter" onchange="renderAdminRequests()">
@@ -499,6 +666,7 @@
           </div>
         </div>
 
+        <!-- ADMIN TAB 3: NOTICES -->
         <div id="adm-not-tab" class="adm-tab hidden">
           <div class="card">
             <div class="card-title"><span>انتشار اطلاعیه جدید برای پرسنل</span></div>
@@ -521,6 +689,13 @@
                 <label for="not-body">متن کامل اطلاعیه</label>
                 <textarea id="not-body" placeholder="متن اطلاعیه را اینجا بنویسید..." required></textarea>
               </div>
+              <div class="form-group">
+                <label for="not-file">📎 فایل پیوست اطلاعیه (اختیاری - بخشنامه PDF یا تصویر)</label>
+                <div class="file-drop">
+                  <input id="not-file" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.xls,.xlsx" />
+                  <span style="font-size:0.76rem; color:var(--muted);">حداکثر ۱۰ مگابایت</span>
+                </div>
+              </div>
               <button id="not-submit-btn" type="submit" class="btn btn-primary">📢 انتشار اطلاعیه</button>
             </form>
           </div>
@@ -531,6 +706,7 @@
           </div>
         </div>
 
+        <!-- ADMIN TAB 4: STAFF DIRECTORY -->
         <div id="adm-staff-tab" class="adm-tab hidden">
           <div class="card">
             <div class="card-title">
@@ -572,12 +748,16 @@
   </section>
 
   <script>
+    // ================= CONFIG =================
     const API_URL = "https://script.google.com/macros/s/AKfycbxWnK3hJC_TMRjfg_T9MvmOR8Ri528aic7JIp_aMoZmpyjUyD0WRe3E6W_LExaEXX7qNA/exec";
     const SUPABASE_URL = "https://gkabbngpbnuiuvwufcnv.supabase.co";
     const SUPABASE_KEY = "sb_publishable_RwVarnVQs2pamXLhpEj1ww_TAPt8amb";
+    const STORAGE_BUCKET = "hr-files";
+    const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB
     const SESSION_KEY = "aec_hr_session_v1";
-    const CACHE_KEY = "aec_hr_data_cache_v2";
+    const CACHE_KEY = "aec_hr_data_cache_v3";
 
+    // ================= STATE =================
     const state = {
       user: null,
       workspace: "emp",
@@ -585,6 +765,9 @@
       staffMap: {},
       requests: [],
       notices: [],
+      officeConfig: null,
+      myOfficeLogs: [],
+      adminOfficeLogs: [],
       trackMode: "live",
       trackMap: null,
       trackLayer: null,
@@ -593,6 +776,7 @@
       trackHistoryRows: [],
       trackMarkersById: {},
       trackAutoTimer: null,
+      clockTimer: null,
       hasFittedOnce: false
     };
 
@@ -601,13 +785,14 @@
       if (dl) dl.style.display = "none";
     }
 
+    // ================= UTILS =================
     function showToast(msg, type = "") {
       const box = document.getElementById("toast-container");
       const el = document.createElement("div");
       el.className = "toast " + type;
       el.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 220); }, 3200);
+      setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 220); }, 3600);
     }
 
     function escapeHtml(str) {
@@ -616,7 +801,15 @@
 
     function linkifyText(text) {
       const safe = escapeHtml(text);
-      return safe.replace(/(https?:\/\/[^\s<]+)/g, url => `<a href="${url}" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;word-break:break-all;">📎 مشاهده / دانلود لینک پیوست</a>`);
+      return safe.replace(/(https?:\/\/[^\s<]+)/g, url => {
+        let label = "📥 دانلود / مشاهده فایل پیوست";
+        try {
+          const u = new URL(url.replace(/&amp;/g, "&"));
+          const dl = u.searchParams.get("download");
+          if (dl) label = `📥 دانلود فایل: ${escapeHtml(dl)}`;
+        } catch {}
+        return `<br><a href="${url}" target="_blank" rel="noopener" class="file-chip-link">${label}</a>`;
+      });
     }
 
     function getGroup(title) {
@@ -626,6 +819,17 @@
       if (t.includes("CM")) return "CM";
       if (t.includes("DG MAN") || t.includes("GUARD") || t.includes("RIGGER") || t.includes("ENGINEER") || t.includes("MW") || t.includes("BSC") || t.includes("TCH")) return "عملیاتی/سایت";
       return "اداری/ستادی";
+    }
+
+    function isOfficeEligible(user) {
+      if (!user) return false;
+      if (user.role === "admin") return true;
+      if (getGroup(user.title) === "اداری/ستادی") return true;
+      const extra = String(state.officeConfig?.extra_codes || "")
+        .split(/[,،\s]+/)
+        .map(x => x.trim())
+        .filter(Boolean);
+      return extra.includes(String(user.code).trim());
     }
 
     function normalizeDateKey(val) {
@@ -724,26 +928,29 @@
       return typeof window.AndroidTracker !== "undefined" && window.AndroidTracker !== null;
     }
 
+    // ================= REQUEST TYPE DYNAMIC LABELS =================
     const REQ_FIELD_META = {
-      "مساعده": { label: "مبلغ درخواستی مساعده (تومان)", ph: "مثلاً ۵,۰۰۰,۰۰۰ تومان" },
-      "وام": { label: "مبلغ و نوع وام درخواستی", ph: "مثلاً ۳۰,۰۰۰,۰۰۰ تومان - بازپرداخت ۱۲ ماهه" },
-      "مرخصی روزانه": { label: "تاریخ شروع و مدت مرخصی", ph: "مثلاً از ۱۴۰۵/۰۹/۲۰ به مدت ۲ روز" },
-      "مرخصی ساعتی": { label: "تاریخ و بازه ساعتی مرخصی", ph: "مثلاً ۱۴۰۵/۰۹/۲۰ از ساعت ۱۰ تا ۱۳" },
-      "مرخصی استعلاجی": { label: "تاریخ شروع و پایان استعلاجی", ph: "مثلاً از ۱۴۰۵/۰۹/۲۰ تا ۱۴۰۵/۰۹/۲۲" },
-      "فیش حقوقی": { label: "ماه و سال فیش حقوقی درخواستی", ph: "مثلاً فیش حقوقی آذر ۱۴۰۵" },
-      "دریافت بستانکاری": { label: "موضوع و مبلغ بستانکاری", ph: "مثلاً تنخواه / ایاب‌وذهاب / اضافه‌کار - مبلغ ..." },
-      "معرفی‌نامه": { label: "نام سازمان یا بانک مقصد و علت درخواست", ph: "مثلاً بانک ملت شعبه مرکزی جهت ضمانت / وام" }
+      "مساعده": { label: "مبلغ درخواستی مساعده (تومان)", ph: "مثلاً ۵,۰۰۰,۰۰۰ تومان", fileHint: "فایل اختیاری (در صورت نیاز)" },
+      "وام": { label: "مبلغ و نوع وام درخواستی", ph: "مثلاً ۳۰,۰۰۰,۰۰۰ تومان - بازپرداخت ۱۲ ماهه", fileHint: "فایل اختیاری (مدارک ضامن یا درخواست)" },
+      "مرخصی روزانه": { label: "تاریخ شروع و مدت مرخصی", ph: "مثلاً از ۱۴۰۵/۰۹/۲۰ به مدت ۲ روز", fileHint: "فایل اختیاری" },
+      "مرخصی ساعتی": { label: "تاریخ و بازه ساعتی مرخصی", ph: "مثلاً ۱۴۰۵/۰۹/۲۰ از ساعت ۱۰ تا ۱۳", fileHint: "فایل اختیاری" },
+      "مرخصی استعلاجی": { label: "تاریخ شروع و پایان استعلاجی", ph: "مثلاً از ۱۴۰۵/۰۹/۲۰ تا ۱۴۰۵/۰۹/۲۲", fileHint: "آپلود عکس گواهی پزشک یا نسخه" },
+      "فیش حقوقی": { label: "ماه و سال فیش حقوقی درخواستی", ph: "مثلاً فیش حقوقی آذر ۱۴۰۵", fileHint: "پس از تایید، فایل فیش حقوقی توسط اداری اینجا جهت دانلود قرار می‌گیرد" },
+      "دریافت بستانکاری": { label: "موضوع و مبلغ بستانکاری", ph: "مثلاً تنخواه / ایاب‌وذهاب / اضافه‌کار - مبلغ ...", fileHint: "آپلود عکس فاکتور یا رسید هزینه‌ها" },
+      "معرفی‌نامه": { label: "نام سازمان یا بانک مقصد و علت درخواست", ph: "مثلاً بانک ملت شعبه مرکزی جهت ضمانت / وام", fileHint: "آپلود فرم یا نامه بانک (فایل معرفی‌نامه آماده پس از تایید قابل دانلود است)" }
     };
 
     function selectReqType(type, btn) {
       document.getElementById("req-type").value = type;
       document.querySelectorAll("#req-chips .req-chip").forEach(el => el.classList.remove("active"));
       if (btn) btn.classList.add("active");
-      const meta = REQ_FIELD_META[type] || { label: "جزئیات کلیدی درخواست", ph: "جزئیات درخواست را وارد کنید..." };
+      const meta = REQ_FIELD_META[type] || { label: "جزئیات کلیدی درخواست", ph: "جزئیات درخواست را وارد کنید...", fileHint: "حداکثر ۱۰ مگابایت" };
       document.getElementById("req-extra-label").textContent = meta.label;
       document.getElementById("req-extra").placeholder = meta.ph;
+      document.getElementById("req-file-hint").textContent = meta.fileHint;
     }
 
+    // ================= API & SUPABASE LAYERS =================
     async function apiGet(action) {
       const res = await fetch(`${API_URL}?action=${encodeURIComponent(action)}&_t=${Date.now()}`, { method: "GET", redirect: "follow" });
       if (!res.ok) throw new Error("خطا در ارتباط با سرور");
@@ -761,28 +968,90 @@
       return await res.json();
     }
 
-    async function supabaseSelect(queryString) {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/location_logs?${queryString}`, {
+    async function supabaseTableGet(table, queryString) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${queryString}`, {
         method: "GET",
         headers: { "apikey": SUPABASE_KEY, "Accept": "application/json" }
       });
-      if (!res.ok) throw new Error(`Supabase error ${res.status}`);
+      if (!res.ok) throw new Error(`Supabase GET ${table} error ${res.status}`);
       return await res.json();
     }
 
-    function updateEmpDate() {
-      const el = document.getElementById("live-date-emp");
-      if (!el) return;
+    async function supabaseTablePost(table, bodyObj, prefer = "return=representation") {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Content-Type": "application/json",
+          "Prefer": prefer
+        },
+        body: JSON.stringify(bodyObj)
+      });
+      if (!res.ok) {
+        const txt = await res.text();
+        throw new Error(`Supabase POST ${table} error ${res.status}: ${txt}`);
+      }
+      if (prefer.includes("minimal")) return true;
+      return await res.json();
+    }
+
+    async function supabaseSelect(queryString) {
+      return await supabaseTableGet("location_logs", queryString);
+    }
+
+    async function uploadFileToSupabase(file, folderPrefix) {
+      if (!file) return null;
+      if (file.size > MAX_FILE_BYTES) {
+        throw new Error("حجم فایل نباید بیشتر از ۱۰ مگابایت باشد");
+      }
+      const extMatch = (file.name || "").match(/\.([a-zA-Z0-9]{1,8})$/);
+      const ext = extMatch ? extMatch[1].toLowerCase() : "bin";
+      const safeName = `${folderPrefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
+      const objectPath = `${folderPrefix}/${safeName}`;
+
+      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${STORAGE_BUCKET}/${objectPath}`, {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "x-upsert": "true",
+          "Content-Type": file.type || "application/octet-stream"
+        },
+        body: file
+      });
+
+      if (!res.ok) {
+        const txt = await res.text();
+        throw new Error(`آپلود فایل ناموفق بود (${res.status}). مطمئن شوید کد SQL باکت hr-files در Supabase اجرا شده است. ${txt}`);
+      }
+
+      const cleanOrigName = (file.name || `file.${ext}`).replace(/[\s\r\n]+/g, "_");
+      return `${SUPABASE_URL}/storage/v1/object/public/${STORAGE_BUCKET}/${objectPath}?download=${encodeURIComponent(cleanOrigName)}`;
+    }
+
+    // ================= DATE & CLOCK =================
+    function updateEmpDateAndClock() {
       const now = new Date();
+      let dateText = "";
       try {
-        el.textContent = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+        dateText = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
           timeZone: "Asia/Tehran", weekday: "long", year: "numeric", month: "long", day: "numeric"
         }).format(now);
       } catch {
-        el.textContent = now.toLocaleDateString("fa-IR");
+        dateText = now.toLocaleDateString("fa-IR");
+      }
+      const el = document.getElementById("live-date-emp");
+      if (el) el.textContent = dateText;
+      const offDate = document.getElementById("office-live-date");
+      if (offDate) offDate.textContent = dateText;
+      const offClock = document.getElementById("office-live-clock");
+      if (offClock) {
+        offClock.textContent = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Tehran", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+        }).format(now);
       }
     }
 
+    // ================= AUTH =================
     async function checkPing() {
       const el = document.getElementById("conn-status");
       try {
@@ -824,10 +1093,8 @@
     });
 
     function logout() {
-      if (state.trackAutoTimer) {
-        clearInterval(state.trackAutoTimer);
-        state.trackAutoTimer = null;
-      }
+      if (state.trackAutoTimer) { clearInterval(state.trackAutoTimer); state.trackAutoTimer = null; }
+      if (state.clockTimer) { clearInterval(state.clockTimer); state.clockTimer = null; }
       if (hasAndroidBridge()) {
         try { window.AndroidTracker.stopTracking(); } catch (e) {}
       }
@@ -845,7 +1112,9 @@
       document.getElementById("user-name").textContent = state.user.name;
       document.getElementById("user-title").textContent = `${state.user.title} | کد ${state.user.code}`;
       document.getElementById("user-avatar").textContent = (state.user.name || "A").charAt(0);
-      updateEmpDate();
+      updateEmpDateAndClock();
+      if (state.clockTimer) clearInterval(state.clockTimer);
+      state.clockTimer = setInterval(updateEmpDateAndClock, 1000);
 
       if (hasAndroidBridge()) {
         try {
@@ -858,10 +1127,14 @@
       document.getElementById("mode-emp-btn").classList.toggle("hidden", !isAdmin);
 
       initHourSelectors();
-      document.getElementById("tk-date-input").value = getTodayTehranKey();
+      const todayKey = getTodayTehranKey();
+      document.getElementById("tk-date-input").value = todayKey;
+      document.getElementById("adm-off-date").value = todayKey;
 
       loadFromCache();
       switchWorkspace(isAdmin ? "admin" : "emp");
+
+      await loadOfficeConfig();
       syncAllData(false);
     }
 
@@ -888,6 +1161,8 @@
             fetchLiveLocations(true);
           }
         }, 20000);
+      } else {
+        updateOfficeTabVisibility();
       }
     }
 
@@ -895,6 +1170,9 @@
       document.querySelectorAll(".emp-tab").forEach(el => el.classList.add("hidden"));
       document.getElementById(tabId).classList.remove("hidden");
       document.querySelectorAll("#emp-workspace .tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabId));
+      if (tabId === "emp-office") {
+        loadMyOfficeAttendance();
+      }
     }
 
     function openAdminTab(tabId) {
@@ -903,9 +1181,257 @@
       document.querySelectorAll("#admin-workspace .tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabId));
       if (tabId === "adm-track-tab") {
         setTimeout(() => { initTrackMap(); if (state.trackMap) state.trackMap.invalidateSize(); loadTrackView(); }, 80);
+      } else if (tabId === "adm-office-tab") {
+        loadOfficeConfig();
+        loadAdminOfficeAttendance();
       }
     }
 
+    // ================= OFFICE CONFIG & GEOFENCED ATTENDANCE =================
+    function updateOfficeTabVisibility() {
+      const btn = document.getElementById("emp-office-tab-btn");
+      if (!btn || !state.user) return;
+      const eligible = isOfficeEligible(state.user);
+      btn.classList.toggle("hidden", !eligible);
+    }
+
+    async function loadOfficeConfig() {
+      try {
+        const rows = await supabaseTableGet("office_config", "select=*&id=eq.1&limit=1");
+        state.officeConfig = rows && rows.length ? rows[0] : null;
+      } catch {
+        state.officeConfig = null;
+      }
+
+      updateOfficeTabVisibility();
+
+      const badge = document.getElementById("office-name-badge");
+      if (badge) {
+        if (state.officeConfig && state.officeConfig.lat && state.officeConfig.lng) {
+          badge.textContent = `📍 ${state.officeConfig.office_name || "آفیس شرکت"} (شعاع مجاز ${state.officeConfig.radius_m || 150} متر)`;
+        } else {
+          badge.textContent = "⚠️ موقعیت آفیس هنوز توسط مدیریت تنظیم نشده است";
+        }
+      }
+
+      if (state.officeConfig) {
+        document.getElementById("cfg-office-name").value = state.officeConfig.office_name || "دفتر مرکزی AEC";
+        document.getElementById("cfg-office-lat").value = state.officeConfig.lat ?? "";
+        document.getElementById("cfg-office-lng").value = state.officeConfig.lng ?? "";
+        document.getElementById("cfg-office-radius").value = state.officeConfig.radius_m || 150;
+        document.getElementById("cfg-extra-codes").value = state.officeConfig.extra_codes || "";
+      }
+    }
+
+    function getFreshBrowserLocation() {
+      return new Promise((resolve, reject) => {
+        if (!navigator.geolocation) {
+          reject(new Error("مرورگر یا دستگاه شما از موقعیت مکانی پشتیبانی نمی‌کند"));
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          pos => resolve(pos.coords),
+          err => {
+            if (err.code === 1) reject(new Error("دسترسی موقعیت مکانی (GPS) رد شده است؛ لطفاً مجوز لوکیشن را فعال کنید"));
+            else if (err.code === 2) reject(new Error("موقعیت GPS دریافت نشد؛ مطمئن شوید مکان (Location) گوشی روشن است"));
+            else reject(new Error("زمان دریافت موقعیت GPS تمام شد؛ لطفاً کنار پنجره یا فضای باز مجدداً تلاش کنید"));
+          },
+          { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+        );
+      });
+    }
+
+    async function fillCurrentGpsAsOffice() {
+      showToast("در حال دریافت موقعیت دقیق GPS شما...", "");
+      try {
+        const c = await getFreshBrowserLocation();
+        document.getElementById("cfg-office-lat").value = c.latitude.toFixed(6);
+        document.getElementById("cfg-office-lng").value = c.longitude.toFixed(6);
+        showToast(`موقعیت شما با دقت ±${Math.round(c.accuracy || 0)} متر ثبت شد؛ حالا دکمه ذخیره را بزنید`, "success");
+      } catch (e) {
+        showToast(e.message, "error");
+      }
+    }
+
+    document.getElementById("office-config-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("cfg-save-btn");
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span> در حال ذخیره...`;
+      try {
+        const payload = {
+          id: 1,
+          office_name: document.getElementById("cfg-office-name").value.trim() || "دفتر مرکزی AEC",
+          lat: Number(document.getElementById("cfg-office-lat").value),
+          lng: Number(document.getElementById("cfg-office-lng").value),
+          radius_m: Number(document.getElementById("cfg-office-radius").value) || 150,
+          extra_codes: document.getElementById("cfg-extra-codes").value.trim(),
+          updated_at: new Date().toISOString()
+        };
+        await supabaseTablePost("office_config", payload, "resolution=merge-duplicates,return=minimal");
+        showToast("موقعیت و تنظیمات آفیس با موفقیت ذخیره شد", "success");
+        await loadOfficeConfig();
+      } catch (err) {
+        showToast("خطا در ذخیره تنظیمات آفیس؛ مطمئن شوید کد SQL جدول office_config در Supabase اجرا شده است", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 ذخیره موقعیت آفیس";
+      }
+    });
+
+    async function submitOfficePunch(actionType) {
+      if (!state.officeConfig || !state.officeConfig.lat || !state.officeConfig.lng) {
+        await loadOfficeConfig();
+      }
+      if (!state.officeConfig || !state.officeConfig.lat || !state.officeConfig.lng) {
+        showToast("موقعیت جغرافیایی آفیس هنوز توسط مدیریت تنظیم نشده است", "warning");
+        return;
+      }
+
+      const btnIn = document.getElementById("btn-office-in");
+      const btnOut = document.getElementById("btn-office-out");
+      const geoStatus = document.getElementById("office-geo-status");
+
+      btnIn.disabled = true;
+      btnOut.disabled = true;
+      geoStatus.style.color = "#0369a1";
+      geoStatus.textContent = "🛰️ در حال بررسی موقعیت مکانی شما نسبت به آفیس...";
+
+      try {
+        const coords = await getFreshBrowserLocation();
+        const radius = Number(state.officeConfig.radius_m) || 150;
+        const dist = Math.round(haversineMeters(coords.latitude, coords.longitude, state.officeConfig.lat, state.officeConfig.lng));
+        const acc = Math.round(coords.accuracy || 0);
+
+        if (acc > Math.max(radius * 2.5, 400)) {
+          geoStatus.style.color = "#b45309";
+          geoStatus.textContent = `⚠️ دقت GPS گوشی پایین است (±${acc} متر). لطفاً لوکیشن دقیق گوشی را روشن کرده و دوباره تلاش کنید.`;
+          showToast("دقت سیگنال GPS برای تایید حضور در آفیس کافی نیست", "warning");
+          return;
+        }
+
+        if (dist > radius) {
+          geoStatus.style.color = "#b91c1c";
+          geoStatus.textContent = `❌ شما خارج از محدوده آفیس هستید (فاصله فعلی: ${dist} متر | حداکثر مجاز: ${radius} متر)`;
+          showToast(`ثبت ${actionType} مجاز نیست؛ فاصله شما از آفیس ${dist} متر است`, "error");
+          return;
+        }
+
+        await supabaseTablePost("office_attendance", {
+          emp_code: state.user.code,
+          emp_name: state.user.name,
+          action_type: actionType,
+          lat: coords.latitude,
+          lng: coords.longitude,
+          accuracy: acc,
+          distance_m: dist,
+          recorded_at: new Date().toISOString()
+        }, "return=minimal");
+
+        geoStatus.style.color = "#15803d";
+        geoStatus.textContent = `✅ ${actionType} شما با موفقیت ثبت شد (فاصله از آفیس: ${dist} متر)`;
+        showToast(`${actionType} شما در آفیس با موفقیت ثبت شد`, "success");
+        await loadMyOfficeAttendance();
+      } catch (err) {
+        geoStatus.style.color = "#b91c1c";
+        geoStatus.textContent = `❌ ${err.message || "خطا در ثبت ورود/خروج"}`;
+        showToast(err.message || "خطا در ثبت ورود/خروج", "error");
+      } finally {
+        btnIn.disabled = false;
+        btnOut.disabled = false;
+      }
+    }
+
+    async function loadMyOfficeAttendance() {
+      const tbody = document.getElementById("emp-office-tbody");
+      try {
+        const sinceIso = new Date(Date.now() - 14 * 24 * 3600 * 1000).toISOString();
+        const rows = await supabaseTableGet(
+          "office_attendance",
+          `select=*&emp_code=eq.${encodeURIComponent(state.user.code)}&recorded_at=gte.${encodeURIComponent(sinceIso)}&order=recorded_at.desc&limit=100`
+        );
+        state.myOfficeLogs = rows;
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="4" class="empty-state">در ۱۴ روز اخیر ورود یا خروجی ثبت نکرده‌اید.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td>${r.action_type === "ورود"
+              ? `<span class="status-pill pill-approved">🟢 ورود</span>`
+              : `<span class="status-pill pill-rejected">🔴 خروج</span>`}</td>
+            <td>${escapeHtml(formatIsoTehran(r.recorded_at))}</td>
+            <td class="ltr">${Math.round(r.distance_m || 0)} m</td>
+            <td class="ltr">±${Math.round(r.accuracy || 0)} m</td>
+          </tr>
+        `).join("");
+      } catch {
+        tbody.innerHTML = `<tr><td colspan="4" class="empty-state">جدول ورود و خروج آفیس هنوز در Supabase ساخته نشده است.</td></tr>`;
+      }
+    }
+
+    async function loadAdminOfficeAttendance() {
+      const tbody = document.getElementById("adm-office-tbody");
+      const dateStr = document.getElementById("adm-off-date").value || getTodayTehranKey();
+      const startIso = new Date(`${dateStr}T00:00:00+03:30`).toISOString();
+      const endIso = new Date(`${dateStr}T23:59:59+03:30`).toISOString();
+      tbody.innerHTML = `<tr><td colspan="7" class="empty-state">در حال بارگذاری...</td></tr>`;
+      try {
+        const rows = await supabaseTableGet(
+          "office_attendance",
+          `select=*&recorded_at=gte.${encodeURIComponent(startIso)}&recorded_at=lte.${encodeURIComponent(endIso)}&order=recorded_at.desc&limit=500`
+        );
+        state.adminOfficeLogs = rows;
+        renderAdminOfficeAttendance();
+      } catch {
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-state">خطا در دریافت گزارش ورود و خروج آفیس (کد SQL را در Supabase اجرا کنید).</td></tr>`;
+      }
+    }
+
+    function renderAdminOfficeAttendance() {
+      const q = document.getElementById("adm-off-search").value.trim().toLowerCase();
+      const tbody = document.getElementById("adm-office-tbody");
+      const rows = state.adminOfficeLogs.filter(r => !q || `${r.emp_code} ${r.emp_name}`.toLowerCase().includes(q));
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-state">در این تاریخ ورود یا خروجی برای کارکنان آفیس ثبت نشده است.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.action_type === "ورود"
+            ? `<span class="status-pill pill-approved">🟢 ورود</span>`
+            : `<span class="status-pill pill-rejected">🔴 خروج</span>`}</td>
+          <td class="ltr">${escapeHtml(r.emp_code)}</td>
+          <td><strong>${escapeHtml(r.emp_name)}</strong></td>
+          <td>${escapeHtml(formatIsoTehran(r.recorded_at))}</td>
+          <td class="ltr">${Math.round(r.distance_m || 0)} m</td>
+          <td class="ltr">±${Math.round(r.accuracy || 0)} m</td>
+          <td><a class="btn btn-outline btn-sm" href="https://maps.google.com/?q=${r.lat},${r.lng}" target="_blank" rel="noopener">📍 نقشه</a></td>
+        </tr>
+      `).join("");
+    }
+
+    function exportOfficeCSV() {
+      const rows = state.adminOfficeLogs;
+      if (!rows.length) { showToast("رکوردی برای دانلود وجود ندارد", "warning"); return; }
+      const dateStr = document.getElementById("adm-off-date").value;
+      const headers = ["نوع", "کد پرسنلی", "نام", "زمان (تهران)", "فاصله از آفیس (متر)", "دقت GPS (متر)", "لینک نقشه"];
+      const lines = [headers.join(",")];
+      rows.forEach(r => {
+        lines.push([r.action_type, r.emp_code, r.emp_name, formatIsoTehran(r.recorded_at), Math.round(r.distance_m || 0), Math.round(r.accuracy || 0), `https://maps.google.com/?q=${r.lat},${r.lng}`]
+          .map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `AEC-Office-Attendance-${dateStr}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("فایل گزارش ورود و خروج آفیس دانلود شد", "success");
+    }
+
+    // ================= CACHE + DATA SYNC =================
     function applyDataPayload(res) {
       state.staff = (res.staff || []).map(s => ({
         ...s,
@@ -987,6 +1513,7 @@
       badge.classList.toggle("hidden", pendingCount === 0);
     }
 
+    // ================= 24/7 SUPABASE TRACKER (ADMIN) =================
     function initHourSelectors() {
       const f = document.getElementById("tk-hour-from");
       const t = document.getElementById("tk-hour-to");
@@ -1010,7 +1537,7 @@
 
     function initTrackMap() {
       if (state.trackMap || typeof L === "undefined") return;
-      state.trackMap = L.map("track-map", { zoomControl: true }).setView([28.5, 56.6], 7);
+      state.trackMap = L.map("track-map", { zoomControl: true }).setView([27.1865, 56.2808], 7);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
         attribution: "&copy; OpenStreetMap"
@@ -1189,10 +1716,7 @@
       const fromTime = document.getElementById("tk-hour-from").value || "00:00:00";
       const toTime = document.getElementById("tk-hour-to").value || "23:59:59";
 
-      if (!empCode) {
-        showToast("لطفاً یک کارمند را انتخاب کنید", "warning");
-        return;
-      }
+      if (!empCode) { showToast("لطفاً یک کارمند را انتخاب کنید", "warning"); return; }
 
       const startIso = new Date(`${dateStr}T${fromTime}+03:30`).toISOString();
       const endIso = new Date(`${dateStr}T${toTime}+03:30`).toISOString();
@@ -1320,16 +1844,13 @@
       if (state.trackMap && state.trackBounds) {
         state.trackMap.fitBounds(state.trackBounds, { padding: [45, 45], maxZoom: 15 });
       } else if (state.trackMap) {
-        state.trackMap.setView([28.5, 56.6], 7);
+        state.trackMap.setView([27.1865, 56.2808], 7);
       }
     }
 
     function exportTrackCSV() {
       const rows = state.trackHistoryRows;
-      if (!rows.length) {
-        showToast("مسیر خالی است", "warning");
-        return;
-      }
+      if (!rows.length) { showToast("مسیر خالی است", "warning"); return; }
       const empCode = document.getElementById("tk-emp-select").value;
       const dateStr = document.getElementById("tk-date-input").value;
       const headers = ["ردیف", "کد پرسنلی", "نام", "زمان (تهران)", "عرض جغرافیایی", "طول جغرافیایی", "سرعت (km/h)", "باتری (%)", "دقت (m)", "لینک نقشه"];
@@ -1350,17 +1871,27 @@
       showToast("فایل مسیر (CSV) دانلود شد", "success");
     }
 
+    // ================= EMPLOYEE REQUESTS (WITH FILE UPLOAD & DOWNLOAD) =================
     document.getElementById("req-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const reqType = document.getElementById("req-type").value;
       const extra = document.getElementById("req-extra").value.trim();
       const desc = document.getElementById("req-desc").value.trim();
-      const fullDesc = desc ? `${extra} | ${desc}` : extra;
+      const fileInput = document.getElementById("req-file");
+      const file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
       const btn = document.getElementById("req-submit-btn");
 
       btn.disabled = true;
-      btn.innerHTML = `<span class="spinner"></span> در حال ثبت...`;
+      btn.innerHTML = `<span class="spinner"></span> ${file ? "در حال آپلود فایل و ثبت درخواست..." : "در حال ثبت..."}`;
+
       try {
+        let fileUrl = "";
+        if (file) {
+          fileUrl = await uploadFileToSupabase(file, `emp_${state.user.code}`);
+        }
+        let fullDesc = desc ? `${extra} | ${desc}` : extra;
+        if (fileUrl) fullDesc += `\n${fileUrl}`;
+
         const res = await apiPost({
           action: "addRequest",
           code: state.user.code,
@@ -1372,12 +1903,13 @@
           showToast(`درخواست شما با کد پیگیری ${res.id} ثبت شد`, "success");
           document.getElementById("req-extra").value = "";
           document.getElementById("req-desc").value = "";
+          fileInput.value = "";
           await syncAllData(false);
         } else {
           showToast("خطا در ثبت درخواست", "error");
         }
-      } catch {
-        showToast("خطا در ارتباط با سرور", "error");
+      } catch (err) {
+        showToast(err.message || "خطا در ارسال درخواست", "error");
       } finally {
         btn.disabled = false;
         btn.textContent = "ارسال درخواست";
@@ -1400,12 +1932,13 @@
             </div>
             ${reqStatusBadge(r.status)}
           </div>
-          <div class="item-body">${escapeHtml(r.desc)}</div>
-          ${r.reply ? `<div class="admin-reply-box"><strong>پاسخ مدیریت:</strong> ${linkifyText(r.reply)}</div>` : ""}
+          <div class="item-body">${linkifyText(r.desc)}</div>
+          ${r.reply ? `<div class="admin-reply-box"><strong>پاسخ و فایل ارسالی مدیریت:</strong> ${linkifyText(r.reply)}</div>` : ""}
         </div>
       `).join("");
     }
 
+    // ================= EMPLOYEE NOTICES =================
     function renderEmployeeNotices() {
       const list = document.getElementById("emp-not-list");
       const badge = document.getElementById("emp-unread-badge");
@@ -1454,6 +1987,7 @@
       }
     }
 
+    // ================= ADMIN: REQUESTS (WITH FILE UPLOAD & DOWNLOAD) =================
     function renderAdminRequests() {
       const q = document.getElementById("req-search").value.trim().toLowerCase();
       const st = document.getElementById("req-status-filter").value;
@@ -1479,21 +2013,45 @@
             </div>
             ${reqStatusBadge(r.status)}
           </div>
-          <div class="item-body" style="margin-bottom:10px;">${escapeHtml(r.desc)}</div>
+          <div class="item-body" style="margin-bottom:10px;">${linkifyText(r.desc)}</div>
+
+          ${r.reply ? `<div class="admin-reply-box" style="margin-bottom:10px;"><strong>پاسخ فعلی ثبت‌شده:</strong> ${linkifyText(r.reply)}</div>` : ""}
 
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <input id="reply-${escapeHtml(r.id)}" type="text" value="${escapeHtml(r.reply)}" placeholder="توضیح یا لینک فایل پیوست (فیش حقوقی / معرفی‌نامه)..." style="flex:1 1 240px;" />
-            <button class="btn btn-success btn-sm" onclick="updateReq('${escapeHtml(r.id)}', 'تایید شده')">✅ تایید</button>
-            <button class="btn btn-warning btn-sm" onclick="updateReq('${escapeHtml(r.id)}', 'نیاز به اصلاح')">✏️ اصلاح</button>
-            <button class="btn btn-danger btn-sm" onclick="updateReq('${escapeHtml(r.id)}', 'رد شده')">❌ رد</button>
+            <input id="reply-${escapeHtml(r.id)}" type="text" value="${escapeHtml(r.reply)}" placeholder="متن پاسخ مدیریت (فایل پیوست زیر خودکار به پاسخ اضافه می‌شود)..." style="flex:1 1 240px;" />
+          </div>
+
+          <div class="admin-upload-row">
+            <span style="font-size:0.8rem; font-weight:700; color:var(--navy-2);">📎 آپلود فایل برای کارمند (فیش حقوقی / معرفی‌نامه):</span>
+            <input id="adm-file-${escapeHtml(r.id)}" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.xls,.xlsx" style="width:auto; padding:4px; border:none; background:transparent; font-size:0.8rem;" />
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button class="btn btn-success btn-sm" onclick="updateReq('${escapeHtml(r.id)}', 'تایید شده', this)">✅ تایید و ارسال</button>
+            <button class="btn btn-warning btn-sm" onclick="updateReq('${escapeHtml(r.id)}', 'نیاز به اصلاح', this)">✏️ نیاز به اصلاح</button>
+            <button class="btn btn-danger btn-sm" onclick="updateReq('${escapeHtml(r.id)}', 'رد شده', this)">❌ رد</button>
           </div>
         </div>
       `).join("");
     }
 
-    async function updateReq(id, status) {
-      const reply = document.getElementById(`reply-${id}`)?.value.trim() || "";
+    async function updateReq(id, status, btn) {
+      const replyEl = document.getElementById(`reply-${id}`);
+      const fileEl = document.getElementById(`adm-file-${id}`);
+      const file = fileEl && fileEl.files && fileEl.files[0] ? fileEl.files[0] : null;
+      const origText = btn ? btn.textContent : "";
+
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner"></span> ${file ? "در حال آپلود..." : "در حال ثبت..."}`;
+      }
+
       try {
+        let reply = replyEl ? replyEl.value.trim() : "";
+        if (file) {
+          const uploadedUrl = await uploadFileToSupabase(file, `admin_${id}`);
+          reply = reply ? `${reply}\n${uploadedUrl}` : uploadedUrl;
+        }
         const res = await apiPost({ action: "updateRequest", id, status, reply });
         if (res.ok) {
           showToast(`وضعیت درخواست ${id} به «${status}» تغییر یافت`, "success");
@@ -1501,30 +2059,44 @@
         } else {
           showToast(res.error || "خطا در تغییر وضعیت", "error");
         }
-      } catch {
-        showToast("خطا در ارتباط با سرور", "error");
+      } catch (err) {
+        showToast(err.message || "خطا در ارتباط با سرور", "error");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
       }
     }
 
+    // ================= ADMIN: NOTICES (WITH FILE UPLOAD) =================
     document.getElementById("notice-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const title = document.getElementById("not-title").value.trim();
       const priority = document.getElementById("not-priority").value;
-      const body = document.getElementById("not-body").value.trim();
+      const bodyRaw = document.getElementById("not-body").value.trim();
+      const fileInput = document.getElementById("not-file");
+      const file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
       const btn = document.getElementById("not-submit-btn");
 
       btn.disabled = true;
-      btn.innerHTML = `<span class="spinner"></span> در حال انتشار...`;
+      btn.innerHTML = `<span class="spinner"></span> ${file ? "در حال آپلود پیوست و انتشار..." : "در حال انتشار..."}`;
       try {
+        let body = bodyRaw;
+        if (file) {
+          const url = await uploadFileToSupabase(file, "notice");
+          body += `\n${url}`;
+        }
         const res = await apiPost({ action: "addNotice", priority, title, body });
         if (res.ok) {
           showToast("اطلاعیه با موفقیت منتشر شد", "success");
           document.getElementById("not-title").value = "";
           document.getElementById("not-body").value = "";
+          fileInput.value = "";
           await syncAllData(false);
         }
-      } catch {
-        showToast("خطا در انتشار اطلاعیه", "error");
+      } catch (err) {
+        showToast(err.message || "خطا در انتشار اطلاعیه", "error");
       } finally {
         btn.disabled = false;
         btn.textContent = "📢 انتشار اطلاعیه";
@@ -1569,6 +2141,7 @@
       }).join("");
     }
 
+    // ================= ADMIN: STAFF DIRECTORY =================
     function renderAdminStaff() {
       const q = document.getElementById("staff-search").value.trim().toLowerCase();
       const grp = document.getElementById("staff-group-filter").value;
@@ -1598,6 +2171,7 @@
       `).join("");
     }
 
+    // ================= INIT =================
     checkPing();
 
     try {
